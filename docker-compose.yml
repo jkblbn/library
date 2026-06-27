@@ -1,0 +1,30 @@
+version: '3.9'
+
+services:
+  php:
+    build: .
+    image: library-php
+    ports:
+      - "8000:80"
+    volumes:
+      - .:/app
+    environment:
+      APP_ENV: dev
+      DATABASE_URL: "postgresql://app:secret@database:5432/library?serverVersion=17&charset=utf8"
+      SERVER_NAME: ":80"
+    depends_on:
+      - database
+
+  database:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: library
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: secret
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
